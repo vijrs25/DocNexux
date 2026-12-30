@@ -1,0 +1,44 @@
+@'
+# Java
+target/
+*.class
+*.jar
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Runtime and logs
+runtime/
+logs/
+*.log
+*.zip
+
+# Personal data
+ai/data/
+*.db
+*.sqlite
+*.sqlite3
+*.onnx
+*.pdf
+
+# Security
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.jks
+
+# IDE
+.idea/
+.vscode/
+'@ | Set-Content -Encoding ASCII .gitignore
+ai/.ready

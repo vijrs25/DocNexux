@@ -1,0 +1,13 @@
+{
+  "Identity":["Aadhaar Card","PAN Card","Passport","Driving Licence","Voter ID","Identity document (unspecified)"],
+  "Education":["10th Marksheet","12th Marksheet","Semester Marksheet","Marksheet (class unspecified)","Degree Certificate","Diploma Certificate","Academic Transcript","Education document (unspecified)"],
+  "Employment":["Offer Letter","Appointment Letter","Experience Letter","Salary Slip","Relieving Letter","Employment document (unspecified)"],
+  "Banking":["Bank Statement","Passbook","Cancelled Cheque","Banking document (unspecified)"],
+  "Medical":["Blood Report","Lab Report","Prescription","Discharge Summary","Medical Report","Medical document (unspecified)"],
+  "Insurance":["Health Insurance","Life Insurance","Vehicle Insurance","Insurance Policy (unspecified)"],
+  "Invoices":["Electricity Bill","Tax Invoice","Receipt","Invoice","Invoice (unspecified)"],
+  "Legal":["Agreement","Affidavit","Legal Notice","Legal document (unspecified)"],
+  "Travel":["Boarding Pass","Flight Ticket","Train Ticket","Travel document (unspecified)"],
+  "Technical files":["Technical file"],
+  "Needs review":["Unknown document"]
+}

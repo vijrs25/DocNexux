@@ -1,0 +1,4 @@
+OpenCV Zoo pretrained models (downloaded from official OpenCV Zoo GitHub repository):
+https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface
+Licenses copied beside model files. Use only with authorized images and review results.

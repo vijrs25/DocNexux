@@ -1,0 +1,18 @@
+apiVersion: 1
+datasources:
+  - name: DocNexus Prometheus
+    uid: dn-prom
+    type: prometheus
+    access: proxy
+    url: http://127.0.0.1:9090
+    isDefault: true
+  - name: DocNexus Loki
+    uid: dn-loki
+    type: loki
+    access: proxy
+    url: http://127.0.0.1:3100
+  - name: DocNexus Tempo
+    uid: dn-tempo
+    type: tempo
+    access: proxy
+    url: http://127.0.0.1:3200

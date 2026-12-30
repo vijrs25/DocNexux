@@ -1,0 +1,289 @@
+{
+  "id": null,
+  "uid": "docnexus-v5",
+  "title": "DocNexus Local Observability",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "API request rate by path",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dn-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (method, uri) (rate(http_server_requests_seconds_count{uri=~\"/api/.*\",uri!=\"/api/monitoring\"}[5m]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dn-prom"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "API average latency (seconds)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dn-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (uri) (rate(http_server_requests_seconds_sum{uri=~\"/api/.*\"}[5m])) / clamp_min(sum by (uri) (rate(http_server_requests_seconds_count{uri=~\"/api/.*\"}[5m])), 0.00001)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dn-prom"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "HTTP errors",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dn-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (status,uri) (increase(http_server_requests_seconds_count{status=~\"4..|5..\"}[5m]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dn-prom"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "JVM heap bytes",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dn-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(jvm_memory_used_bytes{area=\"heap\"})",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dn-prom"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Document processing and cache",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dn-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "increase(docnexus_documents_processed_total[1h])",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dn-prom"
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "RAG mean latency (seconds)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dn-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(docnexus_rag_question_duration_seconds_sum[5m]) / clamp_min(rate(docnexus_rag_question_duration_seconds_count[5m]),0.00001)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dn-prom"
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Request logs (JSON)",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "dn-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{app=\"docnexus\"} | json",
+          "datasource": {
+            "type": "loki",
+            "uid": "dn-loki"
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "NVIDIA VRAM used / total (MiB)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dn-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "docnexus_gpu_memory_used_mib",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dn-prom"
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "NVIDIA utilization (%)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dn-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "docnexus_gpu_utilization",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dn-prom"
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Index chunks reused / embedded",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dn-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (kind) (increase(docnexus_rag_index_chunks_total[1h]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dn-prom"
+          }
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "RAG stage duration (seconds)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "dn-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (stage) (rate(docnexus_stage_duration_seconds_sum[5m])) / clamp_min(sum by (stage) (rate(docnexus_stage_duration_seconds_count[5m])),0.00001)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "dn-prom"
+          }
+        }
+      ]
+    }
+  ]
+}

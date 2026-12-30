@@ -1,0 +1,14 @@
+<configuration>
+ <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+ <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+ <appender name="REQUESTS" class="ch.qos.logback.core.rolling.RollingFileAppender">
+  <file>logs/requests.jsonl</file>
+  <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+   <fileNamePattern>logs/requests-%d{yyyy-MM-dd}.%i.jsonl.gz</fileNamePattern>
+   <maxFileSize>5MB</maxFileSize><maxHistory>7</maxHistory><totalSizeCap>50MB</totalSizeCap>
+  </rollingPolicy>
+  <encoder><pattern>%msg%n</pattern><charset>UTF-8</charset></encoder>
+ </appender>
+ <logger name="docnexus.requests" level="INFO" additivity="false"><appender-ref ref="REQUESTS"/></logger>
+ <root level="INFO"><appender-ref ref="CONSOLE"/></root>
+</configuration>
